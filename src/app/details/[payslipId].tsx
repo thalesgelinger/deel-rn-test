@@ -1,6 +1,7 @@
 import { usePayslipById } from "@/src/hooks/usePayslipById";
+import { formatDateToLocalFormat } from "@/src/utils/date";
 import { useLocalSearchParams } from "expo-router";
-import { Text, View } from "react-native";
+import { Button, Text, View } from "react-native";
 
 type PayslipDetailsParams = {
 	payslipId: string;
@@ -20,6 +21,9 @@ export default function Details() {
 			}}
 		>
 			<Text>PayslipId: {payslip.id}</Text>
+			<Text>From: {formatDateToLocalFormat(payslip.fromDate)}</Text>
+			<Text>To: {formatDateToLocalFormat(payslip.toDate)}</Text>
+			<Button title="Download" />
 		</View>
 	);
 }
