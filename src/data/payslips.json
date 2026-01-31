@@ -15,7 +15,7 @@
 		"id": "3",
 		"fromDate": "2025-01-01T00:00:00.000Z",
 		"toDate": "2025-01-15T23:59:59.999Z",
-		"file": "payslip_jan1_15.pdf"
+		"file": "payslip_jan1_15.jpg"
 	},
 	{
 		"id": "4",
@@ -27,6 +27,48 @@
 		"id": "5",
 		"fromDate": "2025-02-01T00:00:00.000Z",
 		"toDate": "2025-02-15T23:59:59.999Z",
-		"file": "payslip_feb1_15.pdf"
+		"file": "payslip_feb1_15.png"
+	},
+	{
+		"id": "6",
+		"fromDate": "2025-02-16T00:00:00.000Z",
+		"toDate": "2025-02-28T23:59:59.999Z",
+		"file": "payslip_feb16_28.pdf"
+	},
+	{
+		"id": "7",
+		"fromDate": "2025-03-01T00:00:00.000Z",
+		"toDate": "2025-03-15T23:59:59.999Z",
+		"file": "payslip_mar1_15.jpg"
+	},
+	{
+		"id": "8",
+		"fromDate": "2025-03-16T00:00:00.000Z",
+		"toDate": "2025-03-31T23:59:59.999Z",
+		"file": "payslip_mar16_31.png"
+	},
+	{
+		"id": "9",
+		"fromDate": "2025-04-01T00:00:00.000Z",
+		"toDate": "2025-04-15T23:59:59.999Z",
+		"file": "payslip_apr1_15.pdf"
+	},
+	{
+		"id": "10",
+		"fromDate": "2025-04-16T00:00:00.000Z",
+		"toDate": "2025-04-30T23:59:59.999Z",
+		"file": "payslip_apr16_30.jpg"
+	},
+	{
+		"id": "11",
+		"fromDate": "2025-05-01T00:00:00.000Z",
+		"toDate": "2025-05-15T23:59:59.999Z",
+		"file": "payslip_may1_15.pdf"
+	},
+	{
+		"id": "12",
+		"fromDate": "2025-05-16T00:00:00.000Z",
+		"toDate": "2025-05-31T23:59:59.999Z",
+		"file": "payslip_may16_31.png"
 	}
 ]
