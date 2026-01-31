@@ -1,19 +1,26 @@
-import { Link } from "expo-router";
-import { Button, Text, View } from "react-native";
+import { FlatList, Text, View } from "react-native";
+import { usePayslips } from "../hooks/usePayslips";
+import { formatDateToLocalFormat } from "../utils/date";
 
 export default function Index() {
+    const payslips = usePayslips();
+
     return (
-        <View
-            style={{
-                flex: 1,
-                justifyContent: "center",
-                alignItems: "center",
+        <FlatList
+            data={payslips}
+            renderItem={({ item: payslip }) => {
+                const fromDate = formatDateToLocalFormat(payslip.fromDate);
+                const toDate = formatDateToLocalFormat(payslip.toDate);
+
+                return (
+                    <View>
+                        <Text>
+                            {fromDate}-{toDate}
+                        </Text>
+                    </View>
+                );
             }}
-        >
-            <Text>Edit app/index.tsx to edit this screen.</Text>
-            <Link href="/details/10" asChild>
-                <Button title="Go to details" />
-            </Link>
-        </View>
+            keyExtractor={({ id }) => id}
+        />
     );
 }
