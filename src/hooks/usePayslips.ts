@@ -1,11 +1,5 @@
 import payslips from "../data/payslips.json";
-
-type Payslip = {
-    id: string;
-    fromDate: Date;
-    toDate: Date;
-    file: string;
-};
+import type { Payslip } from "../types/payslip";
 
 export const usePayslips = (): Array<Payslip> => {
     return payslips.map((payslip) => ({

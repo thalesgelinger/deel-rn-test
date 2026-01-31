@@ -1,3 +1,4 @@
+import { usePayslipById } from "@/src/hooks/usePayslipById";
 import { useLocalSearchParams } from "expo-router";
 import { Text, View } from "react-native";
 
@@ -7,7 +8,8 @@ type PayslipDetailsParams = {
 
 export default function Details() {
     const params = useLocalSearchParams<PayslipDetailsParams>();
-    const payslipId = params.payslipId;
+
+    const payslip = usePayslipById(params.payslipId);
 
     return (
         <View
@@ -17,7 +19,7 @@ export default function Details() {
                 alignItems: "center",
             }}
         >
-            <Text>PayslipId: {payslipId}</Text>
+            <Text>PayslipId: {payslip.id}</Text>
         </View>
     );
 }
