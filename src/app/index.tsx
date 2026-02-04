@@ -1,16 +1,10 @@
 import { Link } from "expo-router";
 import { useReducer, useState } from "react";
-import {
-    FlatList,
-    Pressable,
-    Text,
-    TextInput,
-    View,
-    TouchableOpacity,
-} from "react-native";
+import { FlatList, Pressable, Text } from "react-native";
 import { usePayslips } from "../hooks/usePayslips";
 import type { Payslip } from "../types/payslip";
 import { formatDateToLocalFormat } from "../utils/date";
+import { PayslipListHeader } from "../components/PayslipListHeader";
 
 type SortTypes = "newest" | "oldest";
 
@@ -87,44 +81,5 @@ export default function Index() {
             ListEmptyComponent={<Text>No payslips found</Text>}
             keyExtractor={({ id }) => id}
         />
-    );
-}
-
-function PayslipListHeader({
-    sortBy,
-    onToggleSortBy,
-    onSearchTextChange,
-}: {
-    sortBy: SortTypes;
-    onToggleSortBy: () => void;
-    onSearchTextChange: (text: string) => void;
-}) {
-    return (
-        <View style={{ padding: 16, gap: 8 }}>
-            <TextInput
-                placeholder="Search..."
-                onChangeText={onSearchTextChange}
-                style={{
-                    borderWidth: 1,
-                    borderColor: "#ccc",
-                    borderRadius: 8,
-                    padding: 12,
-                    fontSize: 16,
-                }}
-            />
-            <TouchableOpacity
-                onPress={onToggleSortBy}
-                style={{
-                    backgroundColor: "#007AFF",
-                    padding: 12,
-                    borderRadius: 8,
-                    alignItems: "center",
-                }}
-            >
-                <Text style={{ color: "white", fontWeight: "bold" }}>
-                    Sort: {sortBy}
-                </Text>
-            </TouchableOpacity>
-        </View>
     );
 }
