@@ -1,50 +1,108 @@
-# Welcome to your Expo app 👋
+# React Native Payslips App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native application for managing and viewing payslips with native file download capabilities.
 
-## Get started
+## Tech Stack & Library Choices
 
-1. Install dependencies
+### Framework
+- **Expo (SDK ~54)** – Chosen for its faster project setup, easier development workflow, and extensive library ecosystem. The Expo Go app allows for quick testing without native builds.
+- **React Native 0.81.5** – Core framework via Expo.
+- **TypeScript 5.9** – Required by the task; provides better code completion and type safety throughout the app.
 
+### Navigation
+- **expo-router** – File-based routing that eliminates boilerplate navigation code. Simply creating files in the `app/` folder sets up routes automatically.
+
+### File Handling
+- **expo-file-system** – Used for reading bundled assets and saving files to device storage. Works seamlessly with Expo's ecosystem.
+- **expo-asset** – Handles bundling and accessing the payslip PDF/image files included with the app.
+
+### UI & UX
+- **React Native core components** – No additional UI library. Kept lightweight with native components only.
+- **expo-haptics** – Included by default in Expo template (not actively used).
+
+### Testing
+- **Jest + jest-expo** – Standard React Native testing setup that works reliably with Expo projects.
+- **@testing-library/react-native** – For component testing with a focus on user behavior rather than implementation details.
+
+### Code Quality
+- **Biome** – Replaces ESLint/Prettier. Much faster with a better developer experience.
+
+## Prerequisites
+
+- **Node.js** v22+ (tested with v22.21.1)
+- **Yarn** 1.22+ (tested with 1.22.22)
+- **Expo CLI** – Install globally: `npm install -g expo-cli`
+- **iOS** – macOS with Xcode required
+- **Android** – Android Studio with an emulator or physical device
+
+## How to Run
+
+1. **Install dependencies:**
    ```bash
-   npm install
+   yarn install
    ```
 
-2. Start the app
-
+2. **Generate native code (first time only):**
    ```bash
-   npx expo start
+   npx expo prebuild --clean
    ```
 
-In the output, you'll find options to open the app in a
+3. **Run on iOS:**
+   ```bash
+   yarn ios
+   ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   **Run on Android:**
+   ```bash
+   yarn android
+   ```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+4. **Start the dev server:**
+   ```bash
+   yarn start
+   ```
 
-## Get a fresh project
+5. **Run tests:**
+   ```bash
+   yarn test
+   ```
 
-When you're ready, run:
+## Features
 
-```bash
-npm run reset-project
-```
+- Scrollable list of payslips with date ranges
+- Sort by newest or oldest first
+- Text search and year filter
+- Payslip details screen with file type indicator
+- Download payslips to device storage
+- Success/error feedback via alerts
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Architecture
 
-## Learn more
+The app follows a pragmatic, non-overengineered approach:
 
-To learn more about developing your project with Expo, look at the following resources:
+- **File-based routing** – Screens are files in the `app/` directory
+- **In-memory state** – No Redux/Zustand; React hooks suffice for this scale
+- **Decoupled pure functions** – Utilities are organized as standalone functions for easier testing
+- **Mock data** – JSON file simulates what would come from an API
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Native File Handling
 
-## Join the community
+- **Android** – Uses `Directory.pickDirectoryAsync()` to prompt user to select Downloads folder. This avoids runtime permission declarations and works with modern scoped storage.
+- **iOS** – Saves to the app's document directory (`Paths.document`).
+- Both platforms handle filename conflicts by appending ` (1)`, ` (2)`, etc.
 
-Join our community of developers creating universal apps.
+## Known Limitations
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Preview feature** – `expo-web-browser` is installed but the "Open / Preview" action is not yet implemented.
+- **UI polish** – Functional but minimal styling; could be enhanced for a more polished mobile experience.
+
+## Future Improvements
+
+- Implement the file preview/open action using `expo-web-browser`
+- Enhance UI with better styling, animations, and accessibility
+- Add more comprehensive error handling for edge cases
+- Increase test coverage beyond core utilities
+
+---
+
+Built with a focus on simplicity, type safety, and native platform integration.
