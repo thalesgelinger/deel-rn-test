@@ -5,81 +5,84 @@ import { usePayslips } from "../hooks/usePayslips";
 import type { Payslip } from "../types/payslip";
 import { formatDateToLocalFormat } from "../utils/date";
 import { PayslipListHeader } from "../components/PayslipListHeader";
+import { listItemStyles, textStyles } from "../theme/styles";
 
 type SortTypes = "newest" | "oldest";
 
 const sortFunctions: Record<SortTypes, (a: Payslip, b: Payslip) => number> = {
-    newest: (a, b) => (a.toDate < b.toDate ? 1 : -1),
-    oldest: (a, b) => (a.toDate > b.toDate ? 1 : -1),
+	newest: (a, b) => (a.toDate < b.toDate ? 1 : -1),
+	oldest: (a, b) => (a.toDate > b.toDate ? 1 : -1),
 };
 
 export default function Index() {
-    const allPayslips = usePayslips();
-    const [searchText, setSearchText] = useState("");
-    const [sortBy, toggleSortBy] = useReducer(
-        (s: SortTypes) => (s === "newest" ? "oldest" : "newest"),
-        "newest",
-    );
+	const allPayslips = usePayslips();
+	const [searchText, setSearchText] = useState("");
+	const [sortBy, toggleSortBy] = useReducer(
+		(s: SortTypes) => (s === "newest" ? "oldest" : "newest"),
+		"newest",
+	);
 
-    const normalizedSearch = searchText.trim().toLowerCase();
+	const normalizedSearch = searchText.trim().toLowerCase();
 
-    const dateMatchesSearch = (date: Date) => {
-        const day = String(date.getDate());
-        const month = String(date.getMonth() + 1);
-        const year = String(date.getFullYear());
-        const dayPadded = day.padStart(2, "0");
-        const monthPadded = month.padStart(2, "0");
+	const dateMatchesSearch = (date: Date) => {
+		const day = String(date.getDate());
+		const month = String(date.getMonth() + 1);
+		const year = String(date.getFullYear());
+		const dayPadded = day.padStart(2, "0");
+		const monthPadded = month.padStart(2, "0");
 
-        return [day, month, year, dayPadded, monthPadded].some((part) =>
-            part.includes(normalizedSearch),
-        );
-    };
+		return [day, month, year, dayPadded, monthPadded].some((part) =>
+			part.includes(normalizedSearch),
+		);
+	};
 
-    const filteredPayslips = allPayslips.filter((payslip) => {
-        if (!normalizedSearch) {
-            return true;
-        }
+	const filteredPayslips = allPayslips.filter((payslip) => {
+		if (!normalizedSearch) {
+			return true;
+		}
 
-        return (
-            payslip.file.toLowerCase().includes(normalizedSearch) ||
-            payslip.id.toLowerCase().includes(normalizedSearch) ||
-            dateMatchesSearch(payslip.fromDate) ||
-            dateMatchesSearch(payslip.toDate)
-        );
-    });
+		return (
+			payslip.file.toLowerCase().includes(normalizedSearch) ||
+			payslip.id.toLowerCase().includes(normalizedSearch) ||
+			dateMatchesSearch(payslip.fromDate) ||
+			dateMatchesSearch(payslip.toDate)
+		);
+	});
 
-    const sortedPayslips = [...filteredPayslips].sort(sortFunctions[sortBy]);
+	const sortedPayslips = [...filteredPayslips].sort(sortFunctions[sortBy]);
 
-    return (
-        <FlatList
-            data={sortedPayslips}
-            ListHeaderComponent={
-                <PayslipListHeader
-                    sortBy={sortBy}
-                    onToggleSortBy={toggleSortBy}
-                    onSearchTextChange={setSearchText}
-                />
-            }
-            renderItem={({ item: payslip }) => {
-                const fromDate = formatDateToLocalFormat(payslip.fromDate);
-                const toDate = formatDateToLocalFormat(payslip.toDate);
+	return (
+		<FlatList
+			data={sortedPayslips}
+			ListHeaderComponent={
+				<PayslipListHeader
+					sortBy={sortBy}
+					onToggleSortBy={toggleSortBy}
+					onSearchTextChange={setSearchText}
+				/>
+			}
+			renderItem={({ item: payslip }) => {
+				const fromDate = formatDateToLocalFormat(payslip.fromDate);
+				const toDate = formatDateToLocalFormat(payslip.toDate);
 
-                return (
-                    <Link href={`/details/${payslip.id}`} asChild>
-                        <Pressable
-                            accessibilityRole="button"
-                            accessibilityLabel={`Payslip ${fromDate} to ${toDate}`}
-                            style={{ padding: 16 }}
-                        >
-                            <Text>
-                                {fromDate}-{toDate}
-                            </Text>
-                        </Pressable>
-                    </Link>
-                );
-            }}
-            ListEmptyComponent={<Text>No payslips found</Text>}
-            keyExtractor={({ id }) => id}
-        />
-    );
+				return (
+					<Link href={`/details/${payslip.id}`} asChild>
+						<Pressable
+							accessibilityRole="button"
+							accessibilityLabel={`Payslip ${fromDate} to ${toDate}`}
+							style={listItemStyles.container}
+						>
+							<Text style={textStyles.body}>
+								{fromDate}-{toDate}
+							</Text>
+						</Pressable>
+					</Link>
+				);
+			}}
+			ListEmptyComponent={
+				<Text style={textStyles.body}>No payslips found</Text>
+			}
+			keyExtractor={({ id }) => id}
+		/>
+	);
 }
