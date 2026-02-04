@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
-import { Alert, Button, Linking, Text, View } from "react-native";
+import { Alert, Button, Text, View } from "react-native";
 import { usePayslipById } from "@/src/hooks/usePayslipById";
-import { downloadPayslip } from "@/src/utils/assets";
+import { downloadPayslip, getFileTypeLabel } from "@/src/utils/assets";
 import { formatDateToLocalFormat } from "@/src/utils/date";
 
 type PayslipDetailsParams = {
@@ -15,10 +15,11 @@ export default function Details() {
     const handleDownload = async () => {
         const result = await downloadPayslip(payslip.file);
         if (result.success) {
-            await Linking.openURL(result.uri);
-        } else {
-            Alert.alert("Error", result.message);
+            Alert.alert("Saved", result.message);
+            return;
         }
+
+        Alert.alert("Error", result.message);
     };
 
     return (
@@ -27,12 +28,14 @@ export default function Details() {
                 flex: 1,
                 justifyContent: "center",
                 alignItems: "center",
+                gap: 8,
             }}
         >
             <Text>PayslipId: {payslip.id}</Text>
             <Text>From: {formatDateToLocalFormat(payslip.fromDate)}</Text>
             <Text>To: {formatDateToLocalFormat(payslip.toDate)}</Text>
-            <Button title="Download" onPress={handleDownload} />
+            <Text>File type: {getFileTypeLabel(payslip.file)}</Text>
+            <Button title="Download Payslip" onPress={handleDownload} />
         </View>
     );
 }
